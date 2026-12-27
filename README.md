@@ -66,7 +66,7 @@ pimax-slam-frame/
 ## Installation
 
 1. **Install Python 3** (if not already installed) from the **Microsoft Store** or [python.org](https://www.python.org/downloads/) (enable *Add Python to PATH* during setup).
-2. **Download the script** from Releases or *Code → Download ZIP*, then extract **`pimax_slam_frame_v6_en.pyw`** into a permanent folder (for example `C:\SimTools\PimaxSlamFrame\`).
+2. **Download `pimax_slam_frame_v6_en.zip`** from the [latest release](https://github.com/Pirepire/pimax-slam-frame/releases/latest), then extract **`pimax_slam_frame_v6_en.pyw`** into a permanent folder (for example `C:\SimTools\PimaxSlamFrame\`).
    > Avoid moving the folder later if you enable *Launch at Windows startup*.
 3. **Run the app** by double-clicking **`pimax_slam_frame_v6_en.pyw`**.
    - The `.pyw` extension uses `pythonw.exe` so no black terminal window opens.
@@ -197,7 +197,7 @@ When you click **`Hide (Ctrl+Alt+H)`** or press **`Ctrl + Alt + H`**, OpenXR mon
 
 - **A black terminal window opens on launch**: make sure you launch the **`.pyw`** file with **`pythonw.exe`** rather than `python.exe`.
 - **`Auto: iRacing OpenXR` says *"admin required for DLLs"***: iRacing is running elevated while Pimax SLAM Frame is not. Windows blocks non-admin DLL inspection, so the frame falls back to showing whenever iRacing Simulator runs. Run the script as administrator if you want strict OpenXR filtering.
-- **`Auto: iRacing OpenXR` stays on *"iRacing active without OpenXR"* while VR is running**: switch temporarily to **`Auto: any iRacing Simulator`**, check the DLL name shown in parentheses, and add it to `OPENXR_RUNTIME_TOKENS` in the script (or open an issue).
+- **`Auto: iRacing OpenXR` stays on *"iRacing active without OpenXR"* while VR is running**: the script does not recognize your OpenXR runtime. Use **`Auto: any iRacing Simulator`**, which shows the frame whenever iRacing Simulator is running. To make the OpenXR filter work, open the JSON file listed as `ActiveRuntime` in the registry under `HKLM\SOFTWARE\Khronos\OpenXR\1`, find the DLL name in its `library_path`, and add it in lowercase to `OPENXR_RUNTIME_TOKENS` in the script (or open an issue).
 - **Startup option warns about another path/version**: if you moved or renamed `pimax_slam_frame_v6_en.pyw`, uncheck and re-check **`Launch at Windows startup`** to refresh the registry path.
 - **OLED displays**: avoid displaying bright static patterns for long periods between sessions (use **`Auto: iRacing OpenXR`** and lower **`Pattern brightness (%)`**).
 
